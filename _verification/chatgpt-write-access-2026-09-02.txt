@@ -1,0 +1,3 @@
+GitHub write-access verification marker.
+Created on 2026-09-02 by the connected GitHub integration.
+This file is isolated on branch verify/chatgpt-write-access-2026-09-02 and is not merged into main.
