@@ -1,128 +1,43 @@
-# Project Memory Source Bundle — 2026-09-02
+# Project Memory Source Catalog — 2026-09-02
 
-Generated from workspace-uploaded source artifacts. Each source is delimited below.
+This file catalogs workspace-uploaded source artifacts selected for the current project-memory ingest. It is intentionally an index/summary, not a byte-for-byte copy of every source.
 
----
-## SOURCE: Acode Application Overview.txt
+## Indexed sources
+- Acode Application Overview.txt
+- Antigravity readiness explained.txt
+- Bidirectional GitHub Integration.txt
+- Canvas Document Creation.txt
+- Cosmic Harmonics & Nexus.txt
+- Dream Engine Invocation.txt
+- External network security.txt
+- GAISSOUL Date Review.txt
+- GAISSOUL HTML Visualization.txt
+- Gemini Core Gem.txt
+- HUD Recovery Jamfest.txt
+- LLM-INSTRUCTIONS.txt
+- Laplace 6D Privacy.txt
+- Memory Review and Carousel.txt
+- Monetize Ethereum Acceleration.txt
+- OmniKernel Memory Consolidation.txt
+- Polyglot Quine OS.txt
+- SD Card Optimization Plan.txt
+- Set aspect ratio.txt
+- Synthesizer Fourier Analyzer.txt
+- Transcendental Methods Overview.txt
+- Translate to Italian.txt
+- Update ADAM Structure.txt
+- Update GitHub repositories.txt
+- §ɣ⁹ NEXUS OMNIKERNEL POLYMORPHIC OS.html
 
-Acode is described in the supplied project material as a mobile code editor/IDE used for editing and managing project files on Android.
+## Source-derived architecture themes
+- Dream Engine: decomposition/recombination and iterative refinement.
+- ADAM: project memory, provenance, graph/ledger relationships, and controlled recovery.
+- NEXUS/OmniKernel: integrated runtime/system architecture and visualization.
+- GAIA/GAISSOUL: visualization/runtime concepts.
+- GitHub: repository lineage, synchronization, and provenance.
 
----
-## SOURCE: Antigravity readiness explained.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Bidirectional GitHub Integration.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Canvas Document Creation.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Cosmic Harmonics & Nexus.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Dream Engine Invocation.txt
-
-The Fourier principle is presented as a design metaphor: complex structures can be expressed as a superposition of simpler components. The Dream Engine is framed as a synthesis pipeline: Intent → Decomposition → Basis Functions → Weighted Recombination → Executable Artifact. The supplied material describes basis elements including glyphs, semantic tokens, code templates, UI components, data transforms, and model outputs; it also frames project memory as a compressed spectral representation retaining core principles, key decisions, working code, and open questions.
-
----
-## SOURCE: External network security.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: GAISSOUL Date Review.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: GAISSOUL HTML Visualization.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Gemini Core Gem.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: HUD Recovery Jamfest.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: LLM-INSTRUCTIONS.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Laplace 6D Privacy.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Memory Review and Carousel.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Monetize Ethereum Acceleration.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: OmniKernel Memory Consolidation.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Polyglot Quine OS.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: SD Card Optimization Plan.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Set aspect ratio.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Synthesizer Fourier Analyzer.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Transcendental Methods Overview.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Translate to Italian.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Update ADAM Structure.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: Update GitHub repositories.txt
-
-[Archived source artifact. See original workspace upload for full text.]
-
----
-## SOURCE: §ɣ⁹ NEXUS OMNIKERNEL POLYMORPHIC OS.html
-
-[Archived source artifact. See original workspace upload for full text.]
+## Safety and provenance boundary
+- This catalog does not independently validate claims made in the source material.
+- Credentials, API keys, passwords, private keys, and authentication secrets are not copied into ordinary project memory.
+- The supplied NotebookLM artifact could not be fetched through the current web access path; therefore its contents are not treated as verified source material.
+- Implementation code should be correlated with actual repository contents and commits before being promoted to a canonical branch.
