@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "status": "DENY_BY_DEFAULT",
+  "financial_capability": "disabled",
+  "real_money_execution": false,
+  "stages": ["OBSERVE", "PROPOSE", "VALIDATE", "AUTHORIZE", "EXECUTE", "RECONCILE"],
+  "authorization": {
+    "required_for_real_money": true,
+    "human_approval_per_transaction": true,
+    "provider_authorization_required": true,
+    "automation_may_not_bypass_provider_controls": true
+  },
+  "limits": {
+    "max_transaction_minor_units": 0,
+    "max_daily_minor_units": 0,
+    "allowlisted_destinations_only": true,
+    "proposal_expiry_seconds": 300
+  },
+  "integrity": {
+    "idempotency_key_required": true,
+    "replay_protection": true,
+    "append_only_audit": true,
+    "secret_redaction": true
+  },
+  "data_policy": {
+    "credentials_in_repository": false,
+    "payment_card_data_in_logs": false,
+    "bank_account_data_in_logs": false,
+    "provider_tokens_in_logs": false
+  },
+  "exit_controls": {
+    "emergency_stop": true,
+    "credential_revocation": true,
+    "rollback": true,
+    "export_and_delete": true
+  }
+}
