@@ -11,6 +11,7 @@ check() {
 }
 
 check 'shell' bash -n "$0"
+check 'environment' bash "$ROOT/scripts/nexus-env-check.sh"
 check 'python syntax' "$PYTHON_BIN" -m py_compile "$ROOT/covenant/financial_adapter.py" "$ROOT/covenant/audit.py"
 check 'policy JSON' "$PYTHON_BIN" -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["financial_capability"]=="disabled" and p["real_money_execution"] is False and p["limits"]["max_transaction_minor_units"]==0' "$ROOT/covenant/financial_policy.json"
 check 'adapter boundary' "$PYTHON_BIN" -c 'import sys; sys.path.insert(0, sys.argv[1]); from covenant.financial_adapter import execute; assert execute()["status"]=="BLOCKED"' "$ROOT"
