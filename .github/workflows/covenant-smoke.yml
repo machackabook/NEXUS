@@ -1,0 +1,22 @@
+name: Covenant Smoke
+
+on:
+  push:
+    branches: [main, covenant-financial-governance-v1]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python syntax
+        run: python3 -m py_compile covenant/financial_adapter.py covenant/audit.py
+      - name: Local Covenant smoke
+        run: bash scripts/nexus-smoke.sh
+      - name: Verify no obvious secret material in added governance files
+        run: |
+          ! grep -RniE '(sk-[A-Za-z0-9]|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|AKIA[0-9A-Z]{16})' covenant docs scripts .github/workflows/covenant-smoke.yml
