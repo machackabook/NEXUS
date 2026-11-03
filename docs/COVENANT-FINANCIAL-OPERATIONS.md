@@ -1,53 +1,53 @@
-# GAIA/NEXUS Covenant — Financial Operations v1
+# GAIA/NEXUS Covenant — Financial Operations v1.1
 
-## Status
-`DESIGN + NON-DESTRUCTIVE VALIDATION ONLY`
+## Verified repository scope
 
-The financial plane may observe, normalize, propose, validate, reconcile, and audit. It must not autonomously move real money.
+**Status: design + local non-destructive validation only.** This repository contains no live payment/banking adapter and does not execute financial transactions. Financial capability is disabled; transaction and daily limits are zero.
 
-## Execution chain
+The code validates proposal structure, redacts selected sensitive dictionary fields, and appends/verifies a local hash-chained JSONL ledger. It does not establish provider connectivity, authorization, immutable storage, or production readiness.
 
-`SHELL -> ENVIRONMENT -> POLICY -> CONSENT -> PROPOSAL -> VALIDATION -> HUMAN/PROVIDER AUTHORIZATION -> EXTERNAL EXECUTION -> RECONCILIATION -> APPEND-ONLY AUDIT`
+## Execution and authority chain
 
-The external execution boundary is intentionally absent from this repository implementation.
+\`DISCOVER -> OBSERVE -> NORMALIZE -> CLASSIFY -> VERIFY -> FINGERPRINT -> PROPOSE -> HUMAN AUTHORIZE -> APPLY -> REVERIFY -> RECONCILE -> AUDIT\`
 
-## Controls
+The external execution boundary is intentionally absent. \`financial_adapter.execute()\` always returns \`BLOCKED\`. Positive-value proposals are rejected while capability is disabled and limits are zero.
 
-- **Default:** financial capability disabled; live limit is zero.
-- **Consent:** every real-money action requires explicit human approval and provider authorization.
-- **Idempotency:** every proposal requires an idempotency key.
-- **Expiry:** proposals expire quickly and must be re-created after expiry.
-- **Allowlist:** destinations must be explicitly authorized by the external financial provider.
-- **Secrets:** never store credentials, payment-card data, account numbers, API tokens, or private keys in Git, logs, prompts, or the audit ledger.
-- **Audit:** records are append-only and hash chained; redaction occurs before persistence.
-- **Emergency stop:** disable the financial capability and revoke provider credentials/authorization outside the repository.
-- **Rollback:** reverse only through the provider's supported, human-authorized process; never fabricate compensating transactions locally.
-- **Data lifecycle:** support export and deletion of local financial metadata without deleting required regulatory/provider records.
+## Controls and limitations
 
-## Consent and exit checklist
+- **Default deny:** missing, malformed, or unexpected policy state blocks validation.
+- **Consent:** account observation, metadata retention, proposal generation, data sharing, and each external-action category require explicit consent before any future integration.
+- **Secrets:** never store credentials, card data, account numbers, API tokens, or private keys in Git, logs, prompts, or the audit ledger.
+- **Redaction:** recursive and dictionary-key based. It is not a general free-text scanner; do not put secrets in arbitrary text fields.
+- **Audit:** local JSONL hash chaining detects tampering but is not WORM storage or a remote trust anchor. A writer can rewrite the file and recompute hashes.
+- **Emergency stop:** execution remains blocked. Any future provider adapter needs separately reviewed stop/disconnect and provider-side revocation.
+- **Rollback:** external reversals must use the provider's supported, human-authorized process.
+- **Data lifecycle:** export/deletion must be implemented and verified before retaining provider metadata.
 
-Before enabling any real provider integration, obtain explicit consent for:
-1. account observation;
-2. transaction metadata retention;
-3. proposal generation;
-4. provider data sharing;
-5. each category of external action.
+## Automation and permissions
 
-Provide a visible stop control, an account/provider disconnect procedure, token revocation, data export, and local metadata deletion.
+CI has read-only repository permissions, a bounded timeout, and no provider secrets. Runtime checks do not install packages, elevate privileges, alter networking, or contact financial providers. No workflow deploys to a device or promotes source-only evidence.
 
-## Automation drift controls
+## Local verification
 
-- Pin runtime/dependency versions.
-- Hash and version policy/configuration.
-- Record last successful validation and policy version.
-- Block on unknown/missing policy state.
-- Do not auto-install dependencies or elevate privileges during financial operations.
-- Require a fresh validation after policy, provider, destination, amount, currency, or authorization changes.
+From the repository root:
 
-## Verification
+\`\`\`bash
+bash -n scripts/nexus-env-check.sh scripts/nexus-smoke.sh
+bash scripts/nexus-smoke.sh
+\`\`\`
 
-`scripts/nexus-smoke.sh` validates the local chain without contacting financial providers and without moving money. A passing local smoke test proves only local invariants; it does not prove external provider availability or authorization.
+The smoke test runs Python unit tests in a temporary directory, checks deny-by-default policy invariants, confirms execution remains blocked, and verifies ledger redaction/integrity. It does not contact providers or move money.
 
-## Release gate
+## Release gates
 
-A future live adapter must remain disabled until a separate security review confirms provider OAuth/authorization, scoped permissions, webhook authenticity, reconciliation, rate limits, fraud controls, and human approval UX. Never commit provider credentials.
+1. **ORCHBENCH:** source review and CI tests.
+2. **LIVE_EXECUTION:** not enabled by this PR; requires separate authorization and a real target host.
+3. **ADAM_PROOF_GATES:** dated device receipts, policy fingerprint, runtime inventory, consent evidence, and independent re-verification.
+4. **PRODUCTION_VERIFIED:** only after required live gates pass.
+5. **ARCHBENCHSHOP:** promotion only after production verification.
+
+A passing GitHub Actions run is a source/CI result, not a device or production pass.
+
+## Future integration prerequisites
+
+Before live provider integration, review OAuth scopes, webhook authenticity, replay protection, idempotency enforcement, reconciliation, rate limits, fraud controls, human approval UX, emergency stop, revocation, and data lifecycle. The current idempotency field is checked for presence only; replay prevention is not implemented.
