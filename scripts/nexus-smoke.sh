@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -u
-SCRIPT_PATH="\${BASH_SOURCE[0]}"
+SCRIPT_PATH="${BASH_SOURCE[0]}"
 ROOT="$(CDPATH= cd -- "$(dirname -- "$SCRIPT_PATH")/.." && pwd)"
-PYTHON_BIN="\${PYTHON_BIN:-python3}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
 status=0
 printf '%s\n' 'NEXUS Covenant smoke test: NON-DESTRUCTIVE / NO FINANCIAL EXECUTION'
 check() {
@@ -20,4 +20,4 @@ else
   printf '%s\n' '[BLOCKED] Covenant smoke chain failed; nonzero status preserved.'
 fi
 printf '%s\n' 'No external provider was contacted and no funds were moved.'
-if [[ "\${BASH_SOURCE[0]}" != "$0" ]]; then return "$status"; else exit "$status"; fi
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then return "$status"; else exit "$status"; fi
