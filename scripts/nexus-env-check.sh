@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -u
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+PYTHON_BIN="\${PYTHON_BIN:-python3}"
+status=0
 printf '%s\n' 'NEXUS environment check: read-only'
-for name in ROOT PYTHON_BIN; do
-  value="${!name-}"
-  if [[ "$name" == ROOT ]]; then value="$ROOT"; fi
-  if [[ -n "$value" ]]; then printf '[PASS] %s present\n' "$name"; else printf '[WARN] %s unset (optional)\n' "$name"; fi
+if command -v bash >/dev/null 2>&1; then printf '%s\n' '[PASS] bash available'; else printf '%s\n' '[BLOCKED] bash missing'; status=1; fi
+if command -v "$PYTHON_BIN" >/dev/null 2>&1; then printf '[PASS] Python interpreter available: %s\n' "$PYTHON_BIN"; else printf '[BLOCKED] Python interpreter missing: %s\n' "$PYTHON_BIN"; status=1; fi
+for path in "$ROOT/covenant/financial_policy.json" "$ROOT/covenant/financial_adapter.py" "$ROOT/covenant/audit.py" "$ROOT/scripts/nexus-smoke.sh" "$ROOT/tests/test_covenant.py"; do
+  if [[ -s "$path" ]]; then printf '[PASS] required file present: %s\n' "\${path#"$ROOT"/}"; else printf '[BLOCKED] required file missing or empty: %s\n' "\${path#"$ROOT"/}"; status=1; fi
 done
-[[ -f "$ROOT/covenant/financial_policy.json" ]] && printf '%s\n' '[PASS] policy seed present' || printf '%s\n' '[BLOCKED] policy seed missing'
-[[ -f "$ROOT/covenant/financial_adapter.py" ]] && printf '%s\n' '[PASS] financial adapter present' || printf '%s\n' '[BLOCKED] financial adapter missing'
-printf '%s\n' 'No credentials are read or printed by this check.'
+printf '%s\n' 'No credentials or environment values are read or printed.'
+exit "$status"
