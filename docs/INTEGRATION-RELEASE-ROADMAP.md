@@ -8,7 +8,7 @@ This release hardens the existing Covenant integration and creates one reviewabl
 
 \`PR / push -> checkout -> Python syntax -> environment preflight -> Covenant unit tests -> deny-boundary smoke -> secret-pattern guard -> human review\`
 
-Workflow: [Covenant Smoke](../actions/workflows/covenant-smoke.yml)
+Workflow: [Covenant Smoke](https://github.com/machackabook/NEXUS/actions/workflows/covenant-smoke.yml)
 
 ## Included
 
