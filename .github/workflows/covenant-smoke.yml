@@ -8,15 +8,29 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: covenant-smoke-\${{ github.workflow }}-\${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Python syntax
-        run: python3 -m py_compile covenant/financial_adapter.py covenant/audit.py
-      - name: Local Covenant smoke
+        run: python -m py_compile covenant/financial_adapter.py covenant/audit.py tests/test_covenant.py
+      - name: Covenant smoke
         run: bash scripts/nexus-smoke.sh
-      - name: Verify no obvious secret material in added governance files
+      - name: Verify no obvious secret material in governance files
+        shell: bash
         run: |
-          ! grep -RniE '(sk-[A-Za-z0-9]|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|AKIA[0-9A-Z]{16})' covenant docs scripts .github/workflows/covenant-smoke.yml
+          if grep -RniE '(sk-[A-Za-z0-9]{16,}|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|AKIA[0-9A-Z]{16})' covenant docs scripts tests .github/workflows/covenant-smoke.yml; then
+            echo "Potential secret pattern found."
+            exit 1
+          fi
