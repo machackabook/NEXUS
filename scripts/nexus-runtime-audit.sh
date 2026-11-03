@@ -5,8 +5,8 @@ set -u
 first_line() {
   local output
   output="$("$@" 2>/dev/null | head -n 1)" || output="unavailable"
-  output="\${output//$'\r'/}"
-  printf '%s' "\${output:0:180}"
+  output="${output//$'\r'/}"
+  printf '%s' "${output:0:180}"
 }
 
 check_command() {
@@ -31,7 +31,7 @@ check_command 'Gemini CLI' gemini gemini --version
 check_command 'Ollama' ollama ollama --version
 
 printf '\n%s\n' 'Termux indicators'
-if [[ -n "\${PREFIX-}" && "$PREFIX" == *com.termux* ]]; then
+if [[ -n "${PREFIX-}" && "$PREFIX" == *com.termux* ]]; then
   printf '%-22s %s\n' 'Termux environment' 'detected'
 else
   printf '%-22s %s\n' 'Termux environment' 'not detected'
@@ -43,14 +43,14 @@ for command_name in termux-battery-status termux-notification; do
     printf '%-22s %s\n' "$command_name" 'CLI unavailable'
   fi
 done
-if [[ -d "\${HOME-}/.termux/boot" ]]; then
+if [[ -d "${HOME-}/.termux/boot" ]]; then
   printf '%-22s %s\n' 'Termux:Boot folder' 'present; app installation and boot execution not verified'
 else
   printf '%-22s %s\n' 'Termux:Boot folder' 'absent'
 fi
 
 printf '\n%s\n' 'Gemini API credential presence (values never displayed)'
-if [[ -n "\${GEMINI_API_KEY-}" || -n "\${GOOGLE_API_KEY-}" ]]; then
+if [[ -n "${GEMINI_API_KEY-}" || -n "${GOOGLE_API_KEY-}" ]]; then
   printf '%-22s %s\n' 'API key variable' 'present (not validated)'
 else
   printf '%-22s %s\n' 'API key variable' 'not present in this process'
