@@ -1,0 +1,40 @@
+name: Golden Atlas Forge — Hourly Scout
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: golden-atlas-hourly-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover public algorithm candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python GOLDEN_ATLAS_FORGE/tools/scout.py
+      - name: Commit report only when changed
+        run: |
+          git config user.name "golden-atlas-forge[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add GOLDEN_ATLAS_FORGE/reports/candidates-latest.json GOLDEN_ATLAS_FORGE/reports/candidates-latest.md
+          if git diff --cached --quiet; then
+            echo "No candidate report changes."
+          else
+            git commit -m "chore(atlas): refresh hourly algorithm candidates"
+            git push
+          fi
