@@ -1,0 +1,40 @@
+{
+  "repository": "machackabook/NEXUS",
+  "component_id": "nexus.core.orchestrator",
+  "role": "mesh-control-plane",
+  "mesh_required": true,
+  "adapter_entrypoint": "nexus_mesh.adapters:register",
+  "contract": {
+    "id": "nexus.mesh.contract",
+    "version": "104.0.0",
+    "handshake": "nexus.mesh.handshake.v1",
+    "repository": "Azazeleous/CRYPTIC",
+    "ref": "nexus/v104-dependency-mesh",
+    "path": "contracts/nexus-mesh-v104.json"
+  },
+  "dependencies": [
+    "Azazeleous/CRYPTIC"
+  ],
+  "required_capabilities": [
+    "identity.provenance",
+    "event-routing",
+    "health-observability",
+    "fault-isolation",
+    "plugin-registry"
+  ],
+  "external_dependencies": [],
+  "fault_policy": {
+    "isolate_unhealthy_dependency": true,
+    "preserve_last_known_good": true,
+    "circuit_breaker": true,
+    "exponential_backoff": true,
+    "jitter": true,
+    "no_silent_fallback": true
+  },
+  "promotion_gates": [
+    "observe",
+    "propose",
+    "validate",
+    "promote"
+  ]
+}
