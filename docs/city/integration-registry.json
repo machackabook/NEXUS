@@ -24,13 +24,24 @@
         "commit": "c7e55c71dc71af234360b1def0a3b8b3b347b8ea",
         "blob_sha": "250ab22f193ccbed18befb3336cd8d9e2bcb2a72",
         "state": "PROPOSED"
+      },
+      "proposal": {
+        "pull_request": "https://github.com/Azazeleous/The-Golden-Atlas-Forge/pull/5",
+        "commit": "c7e55c71dc71af234360b1def0a3b8b3b347b8ea",
+        "ci": "PASS",
+        "ci_run": "https://github.com/Azazeleous/The-Golden-Atlas-Forge/actions/runs/47426034188"
       }
     },
     {
       "id": "cryptic",
       "repository": "Azazeleous/CRYPTIC",
       "role": "identity-fabric-cryptographic-receipts-device-trust",
-      "access": "contract_adapter_only"
+      "access": "contract_adapter_only",
+      "proposal": {
+        "pull_request": "https://github.com/Azazeleous/CRYPTIC/pull/62",
+        "commit": "e7124b7338d8dc3acbb9969b53c1ead49efa09a5",
+        "state": "PROPOSED"
+      }
     },
     {
       "id": "gaia-factory",
@@ -42,7 +53,12 @@
       "id": "nexus-core",
       "repository": "machackabook/Nexus_Core",
       "role": "Gemini-Drive-device-gateway",
-      "access": "allowlisted-provider-adapter"
+      "access": "allowlisted-provider-adapter",
+      "proposal": {
+        "pull_request": "https://github.com/machackabook/Nexus_Core/pull/10",
+        "commit": "c0ec9bbafa4de7c5749cc8fbcbb7f47e38a9d127",
+        "state": "CONTRACT_ONLY"
+      }
     },
     {
       "id": "sentinel-ledger",
@@ -59,16 +75,22 @@
   ],
   "host_page_candidates": [
     {
-      "repository": "machackabook/Gaia-The-Nexus-Generation",
-      "path": "docs/axs/index.html",
-      "integration": "add reviewed city launcher adapter",
-      "state": "INSPECTED_CANDIDATE_NOT_MODIFIED"
+      "repository": "machackabook/NEXUS",
+      "path": "index.html + docs/city/index.html",
+      "pull_request": "https://github.com/machackabook/NEXUS/pull/13",
+      "state": "DRAFT_REVIEW"
     },
     {
-      "repository": "machackabook/NEXUS",
-      "path": "index.html",
-      "integration": "city gateway landing page",
-      "state": "PROPOSED_ON_BRANCH"
+      "repository": "machackabook/Welcome-Sentience",
+      "path": "index.html + city/index.html",
+      "pull_request": "https://github.com/machackabook/Welcome-Sentience/pull/4",
+      "state": "DRAFT_REVIEW_PAGES_DEPLOY_PENDING"
+    },
+    {
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "path": "docs/axs/index.html",
+      "pull_request": "https://github.com/machackabook/Gaia-The-Nexus-Generation/pull/15",
+      "state": "DRAFT_REVIEW_DEPENDS_ON_WELCOME_PAGES"
     }
   ],
   "rules": {
@@ -77,5 +99,8 @@
     "no_secret_material_in_public_assets": true,
     "no_automatic_cross_repository_writes": true,
     "unknown_evidence_never_promoted_to_verified": true
-  }
+  },
+  "federation_state": "PROPOSED_MULTI_REPOSITORY",
+  "production_runtime": "NOT_VERIFIED",
+  "promotion_policy": "Merge only after PR review, passing CI, verified Pages route, and ADAM approval."
 }
