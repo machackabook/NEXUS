@@ -36,7 +36,7 @@
 
 The standalone Forge contains the following files absent from the embedded copy:
 
-### Documentation (9)
+### Documentation (10)
 - `docs/AGENT_PROFILE.md`
 - `docs/ARCHITECTURE.md`
 - `docs/FEDERATED_ORACLE_INTEGRATION.md`
@@ -69,7 +69,7 @@ The standalone Forge contains the following files absent from the embedded copy:
 - `tests/test_report_privacy.py`
 - `tests/test_tree_sitter_adapter.py`
 
-### Other canonical-only files
+### Other canonical-only files (20)
 - `reports/candidates-latest.json`
 - `reports/candidates-latest.md`
 - `reports/connected-github-accounts.json`
