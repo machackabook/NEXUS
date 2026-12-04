@@ -7,7 +7,7 @@ test('mutual challenge response derives matching session keys and consumes chall
   const gateway=generateKeyPairSync('ed25519'),device=generateKeyPairSync('ed25519');
   const challenge=issueChallenge({gatewayId:'city-gateway-01',deviceId:'a15-node-01',gatewaySigningPrivateKey:gateway.privateKey});
   const response=buildDeviceResponse({challenge,gatewaySigningPublicKey:gateway.publicKey,deviceSigningPrivateKey:device.privateKey});
-  const accepted=verifyDeviceResponse({challenge,response,deviceSigningPublicKey:device.publicKey});
+  const accepted=verifyDeviceResponse({challenge,response,deviceSigningPublicKey:device.publicKey,gatewaySigningPrivateKey:gateway.privateKey});
   const deviceKey=deriveDeviceSessionKey({challenge,response,receipt:accepted.receipt,gatewaySigningPublicKey:gateway.publicKey});
   assert.equal(accepted.sessionKey.length,32);
   assert.deepEqual(deviceKey,accepted.sessionKey);
@@ -19,7 +19,7 @@ test('rejects a response signed by an unregistered device key',()=>{
   const gateway=generateKeyPairSync('ed25519'),device=generateKeyPairSync('ed25519'),attacker=generateKeyPairSync('ed25519');
   const challenge=issueChallenge({gatewayId:'city-gateway-01',deviceId:'a15-node-01',gatewaySigningPrivateKey:gateway.privateKey});
   const response=buildDeviceResponse({challenge,gatewaySigningPublicKey:gateway.publicKey,deviceSigningPrivateKey:device.privateKey});
-  assert.throws(()=>verifyDeviceResponse({challenge,response,deviceSigningPublicKey:attacker.publicKey}),/signature invalid/);
+  assert.throws(()=>verifyDeviceResponse({challenge,response,deviceSigningPublicKey:attacker.publicKey,gatewaySigningPrivateKey:gateway.privateKey}),/signature invalid/);
 });
 
 test('rejects expired challenges',()=>{
