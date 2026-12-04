@@ -1,0 +1,10 @@
+# Private NEXUS citizen data — never commit or sync into public artifacts
+.nexus/
+enclaves/
+*.sparsebundle/
+*.cipher/
+*.age
+*.enc
+*.key
+*.pem
+*.p12
