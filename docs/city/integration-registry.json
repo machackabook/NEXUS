@@ -3,7 +3,8 @@
   "integration_core": {
     "repository": "machackabook/NEXUS",
     "branch": "phase-x/city-forge-infinite-canvas-20261204",
-    "state": "PROPOSED"
+    "state": "PROPOSED",
+    "commit": "0f413ee116e3f895bc131d1c4a06177768aff749"
   },
   "components": [
     {
@@ -84,7 +85,8 @@
       "repository": "machackabook/Welcome-Sentience",
       "path": "index.html + city/index.html",
       "pull_request": "https://github.com/machackabook/Welcome-Sentience/pull/4",
-      "state": "DRAFT_REVIEW_PAGES_DEPLOY_PENDING"
+      "state": "DRAFT_REVIEW_PAGES_DEPLOY_PENDING",
+      "commit": "dbc6508b0f4342edefb687696512293a2e5bb9e7"
     },
     {
       "repository": "machackabook/Gaia-The-Nexus-Generation",
@@ -136,5 +138,14 @@
         "prior_main_run": "https://github.com/machackabook/Welcome-Sentience/actions/runs/45892328216"
       }
     }
+  },
+  "public_artifact": {
+    "repository": "machackabook/Welcome-Sentience",
+    "branch": "city-forge-public-20261204",
+    "commit": "dbc6508b0f4342edefb687696512293a2e5bb9e7",
+    "pull_request": "https://github.com/machackabook/Welcome-Sentience/pull/4",
+    "source_commit": "0f413ee116e3f895bc131d1c4a06177768aff749",
+    "route": "/city/",
+    "state": "PENDING_REVIEW_AND_PAGES_DEPLOYMENT"
   }
 }

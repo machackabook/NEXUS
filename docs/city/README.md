@@ -17,3 +17,5 @@ GitHub Pages: workflow city-forge-pages.yml publishes docs after Pages is enable
 ## Golden Atlas Forge source and execution boundary
 
 The eight-role blueprint registry is pinned to the proposed Golden Atlas Forge branch commit c7e55c71dc71af234360b1def0a3b8b3b347b8ea. Golden Atlas Forge PR #5 adds the Python CitizenForge materializer and its unit suite; the PR CI run passed. The browser City Forge consumes the Forge-authored JSON blueprints and creates local preview records. It does not call the Python module, Gemini, or a remote agent service. The Python materializer itself is not yet deployed behind Nexus_Core.
+
+The timeline keeps a bounded window of 500 local world snapshots. Scrubbing displays retained historical states; a branch fork restores the selected retained snapshot before advancing on the new branch. Older events without retained snapshots cannot be forked. This remains browser-local history, not a signed distributed time service.
