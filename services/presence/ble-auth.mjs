@@ -66,7 +66,7 @@ export function buildDeviceResponse({challenge,gatewaySigningPublicKey,deviceSig
 }
 
 /** Gateway: verify enrolled device proof, consume the nonce, derive a short-lived session key. */
-export function verifyDeviceResponse({challenge,response,deviceSigningPublicKey,now=Date.now()}) {
+export function verifyDeviceResponse({challenge,response,deviceSigningPublicKey,gatewaySigningPrivateKey,now=Date.now()}) {
   const record=pending.get(challenge?.challengeId);
   if(!record) throw new Error('Unknown, consumed, or replayed challenge');
   const expected=record.challenge;
@@ -88,7 +88,8 @@ export function verifyDeviceResponse({challenge,response,deviceSigningPublicKey,
   const sessionKey=Buffer.from(hkdfSync('sha256',shared,salt,info,32));
   shared.fill(0);
   const receipt={sessionId,expiresAt,salt:b64(salt)};
-  const gatewayProof=b64(sign(null,sessionTranscript(unsigned,cleanResponse,{...receipt,salt}),record.gatewaySigningPrivateKey||Buffer.alloc(0)));
+  if(!gatewaySigningPrivateKey) throw new Error('gatewaySigningPrivateKey is required to sign the session receipt');
+  const gatewayProof=b64(sign(null,sessionTranscript(unsigned,cleanResponse,{...receipt,salt}),gatewaySigningPrivateKey));
   pending.delete(expected.challengeId);
   return Object.freeze({sessionId,expiresAt,sessionKey,receipt:{...receipt,gatewayProof}});
 }
