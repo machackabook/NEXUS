@@ -10,7 +10,7 @@ const SCHEMA='gaia.nexus.device-registry.v1';
 const ID_RE=/^[a-zA-Z0-9][a-zA-Z0-9._-]{2,63}$/;
 
 function fingerprint(key) {
-  const der=createPublicKey(key).export({type:'spki',format:'der'});
+  const pub=key?.type==='public'?key:createPublicKey(key); const der=pub.export({type:'spki',format:'der'});
   return createHash('sha256').update(der).digest('hex');
 }
 function validatePublicKey(pem) {
