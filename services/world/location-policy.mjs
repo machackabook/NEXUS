@@ -54,7 +54,7 @@ export function projectLocationForViewer(input) {
   const ownerVerified = input.ownerAccount?.verified === true;
   const viewerVerified = input.viewerAccount?.verified === true;
   const grant = input.grant || {};
-  const grantActive = grant.ownerConsent === true && !grant.revokedAt &&
+  const grantActive = grant.ownerConsent === true && (grant.revokedAt === undefined || grant.revokedAt === null) &&
     validExpiry(grant.expiresAt, now);
 
   // Virtual presence is an independent opt-in. It never implies physical tracking.
