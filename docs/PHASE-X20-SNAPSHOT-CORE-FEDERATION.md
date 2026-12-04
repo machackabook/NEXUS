@@ -73,10 +73,10 @@ Inventory scope: first returned inventory page only (100 machackabook repositori
 |---|---|---|
 | Snapshot core | Stable NEXUS integration root | Existing repository; runtime status not yet fully verified |
 | Atlas engine | Parsers, oracle, commitments, tools integrated as a peer subsystem | Standalone Forge exists; embedded divergence documented |
-| Contract layer | Versioned schemas, event envelopes, provenance links | Candidate modules identified; cross-repo contract audit pending |
+| Contract layer | Versioned schemas, event envelopes, provenance links | Mining, receipt, ADAM admission, factory scheduling, and dashboard contracts merged; runtime interoperability tests pending |
 | Repository federation | Inventory, source mapping, non-destructive sync plan | Initial account inventory completed; deeper file audit pending |
 | CI recovery | Each repo has a runnable, observable workflow | Forge Phase XXX run #5 is green; NEXUS workflow association remains unresolved |
-| Runtime validation | Compile, tests, smoke tests, integration tests | Pending new workflow receipts |
+| Runtime validation | Compile, tests, smoke tests, integration tests | Forge correctness lint, compile, smoke, and 81 unit tests pass; NEXUS and dashboard workflow startup failures remain unresolved |
 | Release readiness | Versioned manifests, hashes, changelog, rollback point | Not yet established |
 
 ## 5. CI findings carried forward
@@ -88,7 +88,7 @@ Inventory scope: first returned inventory page only (100 machackabook repositori
 - The current correctness lint set (`E9,F63,F7,F82`) is intentionally narrower than full style lint. E501, E402, and F401 cleanup remains a separate backlog.
 - NEXUS run `47415160340` still reports a blank workflow name and stale workflow ID `337405553`; it failed at startup with no jobs returned. A distinct Phase X20 workflow file was added, but no run associated with that workflow has been observed.
 
-## 6. Next execution sequence
+## 6. Confirmed cross-repository merges\n\n- CRYPTIC #54 — universal mining coordinator; merge commit `5bec11b6612a893e04006b10641a60d6e8f82c9a`.\n- CRYPTIC #55 — Riemannian field model and deterministic spatial hash; merge commit `f4ea982d0cfa77267bf89ca333080142e8078ebe`.\n- Project-NexusCryptic #11 — ADAM admission contract; merge commit `044fe57ff0b09338eb4e9591725418743e284501`.\n- NEXUS-SENTINEL-LEDGER #3 — receipt schema; merge commit `ff605798647f12c9ac6dfbd205bae09576d87551`.\n- Gaia-The-Nexus-Generation #10 — factory scheduling contract; merge commit `08f0f2b4f304d691388612e5e736dfcce141eab8`.\n- machackabook/Cryptic #33 — mining and geometry dashboard; merge commit `9964a1e829adf0d09e840a6ae6865908b2ab9c0d`.\n\nThe source blob identifiers and corresponding merge commits are recorded in `integrations/phase-x20-federation.manifest.json`.\n\n## 7. Next execution sequence
 
 1. Recover NEXUS Actions workflow registration and obtain an actual snapshot-core run.
 2. Reconcile embedded Forge snapshot files against the standalone engine by file hash and import/test contracts.
@@ -98,7 +98,7 @@ Inventory scope: first returned inventory page only (100 machackabook repositori
 6. Publish a versioned integration manifest binding source repository, commit, file path, SHA-256, destination path, and test receipt.
 7. Continue the full style-lint cleanup without weakening the current correctness checks.
 
-## 7. Acceptance criteria
+## 8. Acceptance criteria
 
 Phase X20 is complete only when the snapshot core and peer Forge subsystem can be built and tested together, all imported modules have explicit provenance, cross-repository contracts are versioned, CI runs are associated with the intended workflow files, and each test result is backed by an actual execution receipt.
 
