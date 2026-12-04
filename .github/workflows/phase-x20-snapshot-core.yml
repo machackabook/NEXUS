@@ -1,0 +1,51 @@
+name: PHASE X20 - NEXUS Snapshot Core Validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-x20-snapshot-core-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  snapshot-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout snapshot core
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Runtime diagnostics
+        run: |
+          python --version
+          git rev-parse HEAD
+          test -s docs/PHASE-X20-SNAPSHOT-CORE-FEDERATION.md
+      - name: Compile embedded Atlas snapshot
+        run: |
+          if [ -d GOLDEN_ATLAS_FORGE ]; then
+            python -m compileall -q GOLDEN_ATLAS_FORGE
+          else
+            echo "Embedded GOLDEN_ATLAS_FORGE directory not present; inventory required."
+            exit 1
+          fi
+      - name: Unit tests
+        run: |
+          if [ -d GOLDEN_ATLAS_FORGE/tests ]; then
+            python -m unittest discover -s GOLDEN_ATLAS_FORGE/tests -v
+          else
+            echo "Embedded Atlas test directory not present."
+            exit 1
+          fi
+      - name: Snapshot-core smoke checks
+        run: |
+          test -d .github/workflows
+          test -s docs/PHASE-X20-SNAPSHOT-CORE-FEDERATION.md
+          git diff --check
