@@ -1,0 +1,138 @@
+{
+  "schema": "nexus.phase-x20-federation-manifest.v1",
+  "phase": "X20",
+  "state": "PARTIAL_CONVERGENCE",
+  "integration_core": {
+    "repository": "machackabook/NEXUS",
+    "branch": "main",
+    "commit": "e1836f1fdc66d037763c840c78a54dd3a74a6eea",
+    "role": "snapshot_core_and_integration_target"
+  },
+  "peer_engine": {
+    "repository": "Azazeleous/The-Golden-Atlas-Forge",
+    "branch": "main",
+    "commit": "8aff782381c9a0e61409072b39c9b48958977e58",
+    "role": "oracle_parsers_commitments_tools",
+    "ci": {
+      "workflow": "PHASE XXX - Golden Atlas Unified CI",
+      "run_id": 47415211516,
+      "run_number": 5,
+      "conclusion": "success",
+      "unit_tests": {
+        "count": 81,
+        "conclusion": "success"
+      },
+      "compile": "success",
+      "correctness_lint": "success",
+      "smoke": "success"
+    }
+  },
+  "components": [
+    {
+      "capability": "universal_mining_coordinator",
+      "repository": "Azazeleous/CRYPTIC",
+      "path": "src/mining/universal.py",
+      "blob_sha": "b23eca7845cd9b8a5fcbdd2be083b6fc92baa0d8",
+      "source_commit": "5bec11b6612a893e04006b10641a60d6e8f82c9a",
+      "pull_request": 54,
+      "state": "MERGED"
+    },
+    {
+      "capability": "riemannian_geometry",
+      "repository": "Azazeleous/CRYPTIC",
+      "path": "src/geometry/riemannian.py",
+      "blob_sha": "fcb464210c64846193095c5805c2bf58708aab36",
+      "source_commit": "f4ea982d0cfa77267bf89ca333080142e8078ebe",
+      "pull_request": 55,
+      "state": "MERGED"
+    },
+    {
+      "capability": "deterministic_spatial_hash_grid",
+      "repository": "Azazeleous/CRYPTIC",
+      "path": "src/geometry/hash_grid.py",
+      "blob_sha": "1c6d0a1f1050c4ef73252501bafaf1c95f31c6d1",
+      "source_commit": "f4ea982d0cfa77267bf89ca333080142e8078ebe",
+      "pull_request": 55,
+      "state": "MERGED"
+    },
+    {
+      "capability": "universal_mining_dashboard",
+      "repository": "machackabook/Cryptic",
+      "path": "modules/mining.js",
+      "blob_sha": "1c1845ffbba246302ae0237e81048083ff5144f7",
+      "source_commit": "9964a1e829adf0d09e840a6ae6865908b2ab9c0d",
+      "pull_request": 33,
+      "state": "MERGED",
+      "ci": "UNRESOLVED_STARTUP_FAILURE_NO_JOB_LOGS"
+    },
+    {
+      "capability": "geometry_dashboard",
+      "repository": "machackabook/Cryptic",
+      "path": "modules/geometry.js",
+      "blob_sha": "8269dc9dd0cd09acceec2721437a7b59141fb5fc",
+      "source_commit": "9964a1e829adf0d09e840a6ae6865908b2ab9c0d",
+      "pull_request": 33,
+      "state": "MERGED",
+      "ci": "UNRESOLVED_STARTUP_FAILURE_NO_JOB_LOGS"
+    },
+    {
+      "capability": "adam_admission_contract",
+      "repository": "machackabook/Project-NexusCryptic",
+      "path": "ADAM_CORE/UNIVERSAL_MINING_INTEGRATION.md",
+      "blob_sha": "3fb34adb630942c5670d2b1d477c67e486cc8538",
+      "source_commit": "044fe57ff0b09338eb4e9591725418743e284501",
+      "pull_request": 11,
+      "state": "MERGED"
+    },
+    {
+      "capability": "sentinel_receipt_schema",
+      "repository": "machackabook/NEXUS-SENTINEL-LEDGER",
+      "path": "schemas/cryptic.universal-mining-receipt.v1.schema.json",
+      "blob_sha": "aafce68cb64ab442fc88c538d5c9983a287af5a5",
+      "source_commit": "ff605798647f12c9ac6dfbd205bae09576d87551",
+      "pull_request": 3,
+      "state": "MERGED"
+    },
+    {
+      "capability": "gaia_factory_scheduling_contract",
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "path": "factory/cryptic-universal-mining-v1.json",
+      "blob_sha": "f2c09b569208431fcdd71cd584b7ab666a7c7167",
+      "source_commit": "08f0f2b4f304d691388612e5e736dfcce141eab8",
+      "pull_request": 10,
+      "state": "MERGED"
+    }
+  ],
+  "catalog_updates": [
+    {
+      "repository": "Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
+      "path": "catalog/CRYPTIC_MATHEMATICAL_CORE_V1.json",
+      "commit": "f2c005d8e5539910d80d56ae0571af7108aaf272"
+    },
+    {
+      "repository": "Azazeleous/OMNI-KERNEL-The-Oracle-Singularity",
+      "path": "docs/CRYPTIC_MATHEMATICAL_CORE_V1.md",
+      "commit": "32a28afa8a9b9f9e5dd2290d32316c9ee284a797"
+    }
+  ],
+  "nexus_ci": {
+    "workflow_file": ".github/workflows/phase-x20-snapshot-core.yml",
+    "workflow_commit": "21a54f3cd5477a5b4854769a78df702e9ee74f64",
+    "latest_observed_run_id": 47415451269,
+    "latest_observed_conclusion": "startup_failure",
+    "jobs_returned": 0,
+    "state": "UNRESOLVED"
+  },
+  "runtime_verification": {
+    "live_adapters_connected": false,
+    "cross_repository_contract_tests": "PENDING",
+    "production_verified": false,
+    "note": "Merged source and interface contracts are not proof of deployed or connected runtime services."
+  },
+  "preservation": {
+    "delete_existing_sources": false,
+    "overwrite_divergent_snapshots": false,
+    "preserve_source_history": true,
+    "preserve_duplicate_observations": true
+  }
+}
