@@ -75,7 +75,7 @@ Inventory scope: first returned inventory page only (100 machackabook repositori
 | Atlas engine | Parsers, oracle, commitments, tools integrated as a peer subsystem | Standalone Forge exists; embedded divergence documented |
 | Contract layer | Versioned schemas, event envelopes, provenance links | Candidate modules identified; cross-repo contract audit pending |
 | Repository federation | Inventory, source mapping, non-destructive sync plan | Initial account inventory completed; deeper file audit pending |
-| CI recovery | Each repo has a runnable, observable workflow | Forge runner works; lint baseline being narrowed to correctness checks; NEXUS workflow association unresolved |
+| CI recovery | Each repo has a runnable, observable workflow | Forge Phase XXX run #5 is green; NEXUS workflow association remains unresolved |
 | Runtime validation | Compile, tests, smoke tests, integration tests | Pending new workflow receipts |
 | Release readiness | Versioned manifests, hashes, changelog, rollback point | Not yet established |
 
@@ -83,19 +83,20 @@ Inventory scope: first returned inventory page only (100 machackabook repositori
 
 - Golden Atlas Forge run `47399458927` reached the hosted runner, checked out commit `af353f1bd7de84545cedbea2e0b32c890cc6bd1b`, installed Python 3.12 and lint dependencies, and passed YAML lint.
 - That run failed at Python lint with 17 findings: 2 unused imports and 15 E402 import-order findings caused by test bootstrap path setup. Compile and unit-test steps were skipped after lint failure.
-- The next workflow revision uses a focused correctness lint set (`E9,F63,F7,F82`) so compile and tests can execute while style cleanup remains visible as a separate backlog. This change is not yet verified by a new run.
-- NEXUS workflow run `47399418678` still reports a blank workflow name and stale workflow ID `337405553`; no successful NEXUS run is claimed.
-- Earlier standalone Forge CI reported 81 passing tests; this is a prior receipt, not proof that the current Phase XXX workflow passes.
+- Golden Atlas Forge Phase XXX run `47415211516` (run #5, commit `8aff782381c9a0e61409072b39c9b48958977e58`) passed YAML lint, correctness lint, compileall, all 81 unit tests, and repository smoke checks.
+- The prior Forge run `47415130585` passed lint, compilation, and all 81 tests but failed its smoke check because it expected a README at a path that does not exist. The smoke check was corrected to validate the actual `src/` and `tests/` directories; run #5 then passed.
+- The current correctness lint set (`E9,F63,F7,F82`) is intentionally narrower than full style lint. E501, E402, and F401 cleanup remains a separate backlog.
+- NEXUS run `47415160340` still reports a blank workflow name and stale workflow ID `337405553`; it failed at startup with no jobs returned. A distinct Phase X20 workflow file was added, but no run associated with that workflow has been observed.
 
 ## 6. Next execution sequence
 
-1. Verify the revised Forge workflow and capture compile/test results.
-2. Create a uniquely named NEXUS snapshot-core workflow to test workflow registration independently of the stale workflow identity.
-3. Inspect the candidate repositories' manifests, package metadata, tests, and API contracts.
-4. Build a component map for parsers, commitments, command routing, sockets, ledger, snapshot, and tests.
-5. Integrate only components with compatible contracts; preserve source commit and file hashes in the integration manifest.
-6. Run unit, contract, smoke, and cross-repository tests.
-7. Record immutable-style append-only receipts in the repository ledger and publish a versioned Phase X20 manifest.
+1. Recover NEXUS Actions workflow registration and obtain an actual snapshot-core run.
+2. Reconcile embedded Forge snapshot files against the standalone engine by file hash and import/test contracts.
+3. Inspect candidate repositories' manifests, package metadata, tests, and API contracts before importing further code.
+4. Build cross-repository contract tests for mining requests/receipts, ADAM admission, factory scheduling, and dashboard adapter capability declarations.
+5. Verify live adapter connections separately from UI availability or bridge transport acceptance.
+6. Publish a versioned integration manifest binding source repository, commit, file path, SHA-256, destination path, and test receipt.
+7. Continue the full style-lint cleanup without weakening the current correctness checks.
 
 ## 7. Acceptance criteria
 
