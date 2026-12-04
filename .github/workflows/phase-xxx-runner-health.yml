@@ -1,0 +1,21 @@
+name: PHASE XXX - NEXUS Runner Health
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Runner startup
+        run: |
+          echo "NEXUS runner is online"
+          uname -a
+          python3 --version
+      - uses: actions/checkout@v4
