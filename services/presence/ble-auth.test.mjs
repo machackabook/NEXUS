@@ -11,7 +11,7 @@ test('mutual challenge response derives matching session keys and consumes chall
   const deviceKey=deriveDeviceSessionKey({challenge,response,receipt:accepted.receipt,gatewaySigningPublicKey:gateway.publicKey});
   assert.equal(accepted.sessionKey.length,32);
   assert.deepEqual(deviceKey,accepted.sessionKey);
-  assert.throws(()=>verifyDeviceResponse({challenge,response,deviceSigningPublicKey:device.publicKey}),/replayed/);
+  assert.throws(()=>verifyDeviceResponse({challenge,response,deviceSigningPublicKey:device.publicKey,gatewaySigningPrivateKey:gateway.privateKey}),/replayed/);
   accepted.sessionKey.fill(0); deviceKey.fill(0);
 });
 
