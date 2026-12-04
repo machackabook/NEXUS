@@ -102,5 +102,39 @@
   },
   "federation_state": "PROPOSED_MULTI_REPOSITORY",
   "production_runtime": "NOT_VERIFIED",
-  "promotion_policy": "Merge only after PR review, passing CI, verified Pages route, and ADAM approval."
+  "promotion_policy": "Merge only after PR review, passing CI, verified Pages route, and ADAM approval.",
+  "verification": {
+    "local_static_validation": {
+      "city_inline_javascript": "PASS",
+      "bridge_javascript": "PASS",
+      "citizen_registry": "PASS_8_BLUEPRINTS",
+      "enclave_provisioner_bash_syntax": "PASS"
+    },
+    "connected_ci": {
+      "golden_atlas_forge": {
+        "state": "PASS",
+        "run": "https://github.com/Azazeleous/The-Golden-Atlas-Forge/actions/runs/47426034188"
+      },
+      "cryptic": {
+        "state": "PASS",
+        "run": "https://github.com/Azazeleous/CRYPTIC/actions/runs/47426780258"
+      },
+      "nexus_core": {
+        "state": "STARTUP_FAILURE_NO_RUNNER_STEPS",
+        "run": "https://github.com/machackabook/Nexus_Core/actions/runs/47426891189"
+      },
+      "gaia_generation": {
+        "state": "STARTUP_FAILURE_NO_RUNNER_STEPS",
+        "run": "https://github.com/machackabook/Gaia-The-Nexus-Generation/actions/runs/47426508065"
+      },
+      "nexus": {
+        "state": "STARTUP_FAILURE_NO_JOBS",
+        "run": "https://github.com/machackabook/NEXUS/actions/runs/47426229975"
+      },
+      "welcome_sentience": {
+        "state": "PAGES_DEPLOYMENT_PENDING_PR_MERGE",
+        "prior_main_run": "https://github.com/machackabook/Welcome-Sentience/actions/runs/45892328216"
+      }
+    }
+  }
 }

@@ -13,3 +13,7 @@ Local run: python3 -m http.server 6080 --directory docs/city, then visit http://
 Existing project page integration: after publication, add a deferred script tag pointing to the published city/bridge.js before the closing body tag. The adapter adds a launcher and exposes window.NEXUS_CITY_LAUNCHER; it does not read host-page content or transmit page data.
 
 GitHub Pages: workflow city-forge-pages.yml publishes docs after Pages is enabled in repository Settings → Pages → Build and deployment → GitHub Actions. This repository is currently private and Pages is not enabled; availability depends on plan and repository settings.
+
+## Golden Atlas Forge source and execution boundary
+
+The eight-role blueprint registry is pinned to the proposed Golden Atlas Forge branch commit c7e55c71dc71af234360b1def0a3b8b3b347b8ea. Golden Atlas Forge PR #5 adds the Python CitizenForge materializer and its unit suite; the PR CI run passed. The browser City Forge consumes the Forge-authored JSON blueprints and creates local preview records. It does not call the Python module, Gemini, or a remote agent service. The Python materializer itself is not yet deployed behind Nexus_Core.
