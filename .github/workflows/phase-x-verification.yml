@@ -1,0 +1,32 @@
+name: Phase X — NEXUS Verification
+
+on:
+  push:
+    branches:
+      - "phase-x/**"
+  pull_request:
+    paths:
+      - "GOLDEN_ATLAS_FORGE/**"
+      - ".github/workflows/phase-x-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-x-nexus-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Golden Atlas
+        run: python -m compileall -q GOLDEN_ATLAS_FORGE
+      - name: Run Golden Atlas unit tests
+        run: python -m unittest discover -s GOLDEN_ATLAS_FORGE/tests -v
