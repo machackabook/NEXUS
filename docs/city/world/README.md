@@ -32,7 +32,11 @@ OSM data is © OpenStreetMap contributors and licensed under the Open Database L
 
 Google Maps / Google Earth imagery and derived data are not scraped, bulk-downloaded, digitized into building models, or used to train the world model. Any future Google imagery integration must remain inside the authorized Google service and comply with its current terms. Use independently licensed aerial imagery/elevation sources for offline 3D reconstruction.
 
-Plus Codes are location-cell identifiers. They do not establish who lives at a location, ownership, occupancy, or a person's identity. A 10-digit code is approximately a 14 m cell at the equator; it is not a cadastral parcel identifier.
+Every OSM way/building with geometry receives a locally computed Plus Code in the exported feature record. The optional public feature profile uses only available OSM tags such as feature class, public name, and address tags. Plus Codes are location-cell identifiers. They do not establish who lives at a location, ownership, occupancy, or a person's identity. A 10-digit code is approximately a 14 m cell at the equator; it is not a cadastral parcel identifier.
+
+### Census and demographic context
+
+The intended demographic overlay is the U.S. Census Bureau's 2020–2024 ACS 5-year estimates, joined only at supported census geographies such as block groups or tracts. The Bureau reports that selected detailed tables reach block-group level; profiles are tract-level. These are statistical estimates for geographic areas, not house-by-house household rosters. The current API requires an API key, and the Census Geocoder documentation says browser CORS is not supported for its geographies endpoint. Therefore the browser does not call Census directly: a later server-side Nexus data gateway must hold the key, map coordinates to census geography, return only aggregate statistics and uncertainty/margin-of-error metadata, and keep that data clearly labeled by geography and vintage. See https://www.census.gov/data/developers/data-sets/acs-5year/2024.html and https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html.
 
 ## Engine architecture and production path
 
