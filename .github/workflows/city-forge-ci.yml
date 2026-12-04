@@ -20,7 +20,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: city-forge-ci-\${{ github.ref }}
+  group: city-forge-ci
   cancel-in-progress: true
 jobs:
   validate:
