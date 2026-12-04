@@ -1,0 +1,35 @@
+name: PHASE XXX - NEXUS Unified CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-xxx-nexus-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lint-test-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lint tools
+        run: python -m pip install --upgrade pip ruff
+      - name: Python lint
+        run: ruff check GOLDEN_ATLAS_FORGE
+      - name: Python formatting
+        run: ruff format --check GOLDEN_ATLAS_FORGE
+      - name: Compile
+        run: python -m compileall -q GOLDEN_ATLAS_FORGE
+      - name: Unit tests
+        run: python -m unittest discover -s GOLDEN_ATLAS_FORGE/tests -v
+      - name: Diff whitespace smoke test
+        run: git diff --check
