@@ -55,9 +55,12 @@ jobs:
           PY
           node --check /tmp/nexus-world-inline.js
           node --check docs/city/mandelbrot-world.js
+      - name: Run location disclosure policy tests
+        run: node --test services/world/location-policy.test.mjs
       - name: Validate world documentation and data boundaries
         run: |
           grep -q 'Open Database License' docs/city/world/README.md
           grep -q 'private household' docs/city/world/README.md
+          grep -q 'Location projection module' docs/city/world/INTEGRATION-TERRASPHERE-GEMINISLAND.md
           grep -q 'NOT yet implemented' docs/city/world/README.md || grep -q 'Not yet implemented' docs/city/world/README.md
           echo 'NEXUS World source contracts validated.'
