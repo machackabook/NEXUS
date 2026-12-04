@@ -27,7 +27,7 @@ function sessionTranscript(c,r,s) {
   return canonical([PROTOCOL,'SESSION',c.gatewayId,c.deviceId,c.challengeId,
     s.sessionId,s.expiresAt,b64(s.salt)]);
 }
-function pubDer(key) { return createPublicKey(key).export({type:'spki',format:'der'}); }
+function pubDer(key) { const pub=key?.type==='public'?key:createPublicKey(key); return pub.export({type:'spki',format:'der'}); }
 function prune(now) {
   for (const [id,p] of pending) if (p.expiresAt < now) pending.delete(id);
   while (pending.size >= MAX_PENDING) pending.delete(pending.keys().next().value);
