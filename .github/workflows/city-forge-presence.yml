@@ -1,0 +1,24 @@
+name: City Forge Presence Tests
+on:
+  push:
+    branches: [phase-x/city-forge-infinite-canvas-20261204]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  presence-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify BLE challenge-response protocol
+        run: node --test services/presence/ble-auth.test.mjs
+      - name: Verify city JavaScript syntax
+        run: |
+          node --check docs/city/mandelbrot-world.js
+          node --check docs/city/shepard-audio.js
+          node --check services/presence/ble-auth.mjs
