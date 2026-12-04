@@ -1,0 +1,83 @@
+name: City Forge Contract CI
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'docs/city/**'
+      - 'docs/CITY_FORGE_ARCHITECTURE.md'
+      - 'docs/enclave/**'
+      - 'scripts/provision-citizen-enclave.sh'
+      - '.github/workflows/city-forge-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'docs/city/**'
+      - 'docs/CITY_FORGE_ARCHITECTURE.md'
+      - 'docs/enclave/**'
+      - 'scripts/provision-citizen-enclave.sh'
+      - '.github/workflows/city-forge-ci.yml'
+permissions:
+  contents: read
+concurrency:
+  group: city-forge-ci-\${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate JSON and required controls
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          blueprints = json.loads(Path("docs/city/citizen-blueprints.json").read_text())
+          registry = json.loads(Path("docs/city/integration-registry.json").read_text())
+          assert blueprints["schema"] == "gaia.citizen-blueprints.v1"
+          assert len(blueprints["blueprints"]) >= 8
+          assert registry["schema"] == "gaia.nexus.city-federation.v1"
+          html = Path("docs/city/index.html").read_text()
+          for control in ("playBtn", "stepBtn", "forgeBtn", "districtBtn", "branchBtn", "exportBtn", "timeScrubber"):
+              assert control in html, "Missing UI control: " + control
+          print("Citizen blueprints, federation registry, and city controls validated.")
+          PY
+      - name: Check JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class InlineScripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.capture = False
+                  self.skip = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      attrs = dict(attrs)
+                      self.skip = attrs.get("type") == "application/json"
+                      self.capture = not self.skip
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.capture = False
+                      self.skip = False
+              def handle_data(self, data):
+                  if self.capture:
+                      self.parts.append(data)
+          parser = InlineScripts()
+          parser.feed(Path("docs/city/index.html").read_text())
+          Path("/tmp/city-inline.js").write_text("\n".join(parser.parts))
+          PY
+          node --check /tmp/city-inline.js
+          node --check docs/city/bridge.js
+      - name: Check enclave shell syntax and whitespace
+        run: |
+          bash -n scripts/provision-citizen-enclave.sh
+          git diff --check
