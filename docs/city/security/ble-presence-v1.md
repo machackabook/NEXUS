@@ -42,6 +42,6 @@ Frame large messages with version, message type, sequence number, total length, 
 
 ## Runtime boundary
 
-`services/presence/ble-auth.mjs` implements challenge signing, device proof verification, replay/expiry checks, and matching session-key derivation. It does **not** scan BLE radios, pair devices, provision hardware keys, or install a GATT service. Those steps require a native adapter and explicit enrollment on each physical device.
+`services/presence/ble-auth.mjs` implements challenge signing, device proof verification, replay/expiry checks, and matching session-key derivation. It does **not** scan BLE radios, pair devices, provision hardware keys, or install a GATT service. Those steps require a native adapter and explicit enrollment on each physical device. The allowlist implementation is `services/presence/device-registry.mjs`: it accepts only Ed25519 public keys, requires an explicit `approvedBy` value, stores public metadata atomically with owner-only file permissions, checks the SHA-256 key fingerprint on lookup, and supports immediate revocation. Its JSON registry file must be stored outside the repository and backed up securely.
 
 Do not treat BLE MAC addresses as stable identities. Do not use RSSI as an authentication factor. Do not silently auto-enroll devices. Require administrator approval, key fingerprint verification, and a recovery/revocation path.
