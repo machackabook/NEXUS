@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify BLE challenge-response protocol
-        run: node --test services/presence/ble-auth.test.mjs
+        run: node --test services/presence/*.test.mjs
       - name: Verify city JavaScript syntax
         run: |
           node --check docs/city/mandelbrot-world.js
