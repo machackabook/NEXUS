@@ -1,0 +1,34 @@
+{
+  "schema": "gaia.omnimesh.repository-integration.v1",
+  "status": "PROPOSED_PENDING_UPSTREAM_MERGE",
+  "upstream": {
+    "repository": "machackabook/Cryptic",
+    "pull_request": 35,
+    "branch": "feat/gaia-omnimesh-evolutionthread-quine-v1",
+    "commit": "6709bc70f978f9864eaa44328fab00107a9d6024",
+    "package_path": "compute/omnimesh_runtime.py"
+  },
+  "capabilities": {
+    "compact_target": "compact_to_target/target_to_compact",
+    "header_pow": "verify_header_pow",
+    "gpu_provider_discovery": "GPUComputeProvider",
+    "evolution": "EvolutionThread",
+    "receipt_transport": "OmniMeshTransport",
+    "release_integrity": "build_quine_manifest/verify_quine_manifest"
+  },
+  "nexus_role": [
+    "node enrollment",
+    "scheduling",
+    "health",
+    "capacity",
+    "routing"
+  ],
+  "rules": [
+    "consume pinned immutable upstream commits or reviewed releases",
+    "do not copy source files between repositories",
+    "do not treat header proof-of-work as full consensus validation",
+    "do not treat local validation as network acceptance",
+    "no automatic worker execution or promotion"
+  ],
+  "activation": "Requires upstream PR merge, CI success, node identity enrollment, and deployment-specific transport authorization."
+}
