@@ -1,0 +1,33 @@
+{
+  "schema": "nexus.hive-synergy.registry.v9",
+  "protocol": "nexus-hive-mesh/9",
+  "status": "candidate_integration",
+  "canonical_runtime": "machackabook/Nexus_Core",
+  "public_factory": "machackabook/Gaia-The-Nexus-Generation",
+  "coordination_repository": "machackabook/NEXUS",
+  "triforce": {
+    "raven": "observe",
+    "eyte": "interpret",
+    "adam": ["observe", "propose", "validate", "promote"]
+  },
+  "execution_policy": {
+    "mode": "bounded_read_only",
+    "allowed_actions": ["health_snapshot", "tool_inventory"],
+    "arbitrary_shell": false,
+    "financial_actions": false
+  },
+  "security": {
+    "envelope": "AES-256-GCM",
+    "key_distribution": "out_of_band",
+    "trusted_node_allowlist": true,
+    "secrets_committed": false
+  },
+  "promotion": {
+    "requires_ci": true,
+    "requires_code_review": true,
+    "requires_termux_smoke_test": true,
+    "requires_crostini_smoke_test": true,
+    "requires_encryption_interoperability_test": true,
+    "production_ready": false
+  }
+}
