@@ -87,3 +87,41 @@ test("media digest is computed from the immutable inference snapshot", async () 
   const result = await pending;
   assert.equal(result.media_digest, createHash("sha256").update(captured).digest("hex"));
 });
+
+test("enqueue snapshots mutable payload and enforces serialized byte limit", () => {
+  const payload = { nested: { value: 1 } };
+  const q = new OwnerRecoveryQueue({ deliver: async () => ({}), maxPayloadBytes: 64 });
+  q.enqueue({ ...job("event-00000004"), payload });
+  payload.nested.value = 9;
+  assert.equal(q.pending.get("event-00000004").payload.nested.value, 1);
+  assert.throws(() => q.enqueue({ ...job("event-00000005"), payload: { data: "x".repeat(100) } }), /payload_too_large/);
+});
+
+test("persistence failure rolls back enqueue and releases dispatch lock", async () => {
+  let fail = false;
+  const store = { load: () => null, save: () => { if (fail) throw new Error("disk_unavailable"); } };
+  const q = new OwnerRecoveryQueue({ deliver: async frame => ({
+    acknowledged: true, destination_node: frame.destination_node, event_id: frame.event_id
+  }), store });
+  q.enqueue(job("event-00000006"));
+  fail = true;
+  await assert.rejects(q.dispatch("event-00000006"), /disk_unavailable/);
+  assert.equal(q.inFlight.has("event-00000006"), false);
+  assert.equal(q.pending.get("event-00000006").state, "queued");
+  fail = false;
+  assert.equal((await q.dispatch("event-00000006")).delivered, true);
+});
+
+test("terminal pruning scans past pending IDs", () => {
+  const q = new OwnerRecoveryQueue({ deliver: async () => ({}), maxTerminal: 2 });
+  q.pending.set("event-pending01", { state: "queued" });
+  q.seen.set("event-pending01", Date.now() + 60000);
+  q.seen.set("event-done0001", Date.now() + 60000);
+  q.seen.set("event-done0002", Date.now() + 60000);
+  q.seen.set("event-done0003", Date.now() + 60000);
+  q["#prune"]?.();
+  // Trigger public pruning through enqueue; the oldest pending ID must not block removal.
+  q.enqueue({ ...job("event-new00001"), payload: null });
+  assert.equal(q.seen.has("event-done0001"), false);
+  assert.equal(q.seen.has("event-pending01"), true);
+});
