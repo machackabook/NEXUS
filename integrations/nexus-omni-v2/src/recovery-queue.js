@@ -35,11 +35,11 @@ export class JsonFileRecoveryStore {
 
 export class OwnerRecoveryQueue {
   constructor({ deliver, store = null, maxAttempts = 5, retryBaseMs = 1000,
-    maxPending = 10000, maxTerminal = 20000, dedupeTtlMs = 7 * 86400000 } = {}) {
+    maxPending = 10000, maxTerminal = 20000, maxPayloadBytes = 256 * 1024, dedupeTtlMs = 7 * 86400000 } = {}) {
     if (typeof deliver !== "function") throw new TypeError("deliver_callback_required");
     if (store && (typeof store.load !== "function" || typeof store.save !== "function"))
       throw new TypeError("store_must_implement_sync_load_save");
-    for (const [name, value] of Object.entries({ maxAttempts, maxPending, maxTerminal, dedupeTtlMs })) {
+    for (const [name, value] of Object.entries({ maxAttempts, maxPending, maxTerminal, maxPayloadBytes, dedupeTtlMs })) {
       if (!Number.isSafeInteger(value) || value < 1) throw new RangeError("invalid_" + name);
     }
     if (!Number.isFinite(retryBaseMs) || retryBaseMs < 1) throw new RangeError("invalid_retryBaseMs");
