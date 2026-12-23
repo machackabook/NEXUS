@@ -11,7 +11,7 @@ export class JsonFileRecoveryStore {
   }
   save(snapshot) {
     mkdirSync(dirname(this.path), { recursive: true, mode: 0o700 });
-    const tmp = `${this.path}.${process.pid}.${randomUUID()}.tmp`;
+    const tmp = this.path + "." + process.pid + "." + randomUUID() + ".tmp";
     let fd;
     try {
       fd = openSync(tmp, "wx", 0o600);
@@ -52,14 +52,20 @@ export class OwnerRecoveryQueue {
   }
   #persist() { this.store?.save(this.#snapshot()); }
   #prune(now = Date.now()) {
-    for (const [id, until] of this.seen) if (until <= now) this.seen.delete(id);
-    while (this.seen.size > this.maxTerminal) this.seen.delete(this.seen.keys().next().value);
+    for (const [id, until] of this.seen)
+      if (until <= now && !this.pending.has(id)) this.seen.delete(id);
+    while (this.seen.size > this.maxTerminal) {
+      const oldest = this.seen.keys().next().value;
+      if (this.pending.has(oldest)) break;
+      this.seen.delete(oldest);
+    }
     if (this.deadLetters.length > this.maxTerminal)
       this.deadLetters.splice(0, this.deadLetters.length - this.maxTerminal);
   }
   enqueue({ eventId = randomUUID(), sourceNode, ownerNode, payload, expiresAt }) {
     this.#prune();
-    if (this.seen.has(eventId)) return { accepted: false, duplicate: true, event_id: eventId };
+    if (this.seen.has(eventId) || this.pending.has(eventId))
+      return { accepted: false, duplicate: true, event_id: eventId };
     if (this.pending.size >= this.maxPending) throw new Error("recovery_queue_full");
     const valid = s => typeof s === "string" && /^[a-zA-Z0-9._:-]{1,96}$/.test(s);
     if (!valid(sourceNode) || !valid(ownerNode)) throw new TypeError("registered_node_ids_required");
@@ -72,7 +78,8 @@ export class OwnerRecoveryQueue {
     return { accepted: true, event_id: eventId, state: "queued" };
   }
   async dispatch(eventId) {
-    if (this.inFlight.has(eventId)) return { delivered: false, event_id: eventId, reason: "dispatch_in_progress" };
+    if (this.inFlight.has(eventId))
+      return { delivered: false, event_id: eventId, reason: "dispatch_in_progress" };
     const item = this.pending.get(eventId);
     if (!item) return { delivered: false, reason: "not_found" };
     const dead = reason => {
