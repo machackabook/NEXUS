@@ -24,6 +24,29 @@ test("recovery queue survives restart from atomic JSON store", () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("interrupted in-flight delivery is restored for idempotent replay", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "nexus-replay-"));
+  try {
+    const store = new JsonFileRecoveryStore(join(dir, "queue.json"));
+    const q1 = new OwnerRecoveryQueue({ deliver: async () => ({}), store });
+    q1.enqueue(job());
+    const item = q1.pending.get("event-00000001");
+    item.state = "in_flight";
+    item.attempts = 1;
+    q1.store.save({ version: 1, pending: [...q1.pending], deadLetters: [], seen: [...q1.seen] });
+    let replayed;
+    const q2 = new OwnerRecoveryQueue({ deliver: async frame => {
+      replayed = frame;
+      return { acknowledged: true, destination_node: frame.destination_node, event_id: frame.event_id };
+    }, store });
+    assert.equal(q2.pending.get("event-00000001").state, "retry_wait");
+    const result = await q2.dispatch("event-00000001");
+    assert.equal(result.delivered, true);
+    assert.equal(replayed.event_id, "event-00000001");
+    assert.equal(replayed.attempt, 2);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("same event cannot be dispatched concurrently and ACK must correlate", async () => {
   let release, calls = 0;
   const gate = new Promise(resolve => { release = resolve; });
