@@ -1,0 +1,31 @@
+name: NEXUS OMNI ADAM Gate
+on:
+  pull_request:
+    paths:
+      - "integrations/nexus-omni-v2/**"
+      - "docs/TDOC-OMNI-ADAM-001.md"
+      - ".github/workflows/nexus-omni-adam.yml"
+  push:
+    branches:
+      - "feat/nexus-omni-visual-recovery-v2"
+    paths:
+      - "integrations/nexus-omni-v2/**"
+      - "docs/TDOC-OMNI-ADAM-001.md"
+      - ".github/workflows/nexus-omni-adam.yml"
+permissions:
+  contents: read
+jobs:
+  omni-adam-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: npm run check
+        working-directory: integrations/nexus-omni-v2
+      - name: Runtime tests
+        run: npm test
+        working-directory: integrations/nexus-omni-v2
