@@ -4,6 +4,7 @@ on:
     paths:
       - "integrations/nexus-omni-v2/**"
       - "docs/TDOC-OMNI-ADAM-001.md"
+      - "docs/GAIA-NEXUS-CONVERGENCE-MANIFEST.md"
       - ".github/workflows/nexus-omni-adam.yml"
   push:
     branches:
@@ -11,6 +12,7 @@ on:
     paths:
       - "integrations/nexus-omni-v2/**"
       - "docs/TDOC-OMNI-ADAM-001.md"
+      - "docs/GAIA-NEXUS-CONVERGENCE-MANIFEST.md"
       - ".github/workflows/nexus-omni-adam.yml"
 permissions:
   contents: read
