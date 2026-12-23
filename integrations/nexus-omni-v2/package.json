@@ -1,0 +1,11 @@
+{
+  "name": "@nexus/omni-v2",
+  "version": "2.0.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/recovery-queue.js && node --check src/visual-fingerprint.js && node --check test/omni-recovery.test.js"
+  },
+  "engines": { "node": ">=20" }
+}
