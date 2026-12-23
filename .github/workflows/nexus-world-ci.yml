@@ -1,0 +1,66 @@
+name: NEXUS World Runtime Checks
+on:
+  pull_request:
+    paths:
+      - 'docs/city/world/**'
+      - 'docs/city/mandelbrot-world.js'
+      - '.github/workflows/nexus-world-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/city/world/**'
+      - 'docs/city/mandelbrot-world.js'
+      - '.github/workflows/nexus-world-ci.yml'
+permissions:
+  contents: read
+jobs:
+  world-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract and syntax-check browser runtime
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and not dict(attrs).get("src"):
+                      self.active = True
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.active = False
+              def handle_data(self, data):
+                  if self.active:
+                      self.parts.append(data)
+          path = Path("docs/city/world/index.html")
+          source = path.read_text(encoding="utf-8")
+          for required in ("babylon.js", "../mandelbrot-world.js", "citizen-blueprints.json", "plusCode", "Overpass"):
+              if required not in source:
+                  raise SystemExit("Missing world runtime contract: " + required)
+          parser = Scripts()
+          parser.feed(source)
+          Path("/tmp/nexus-world-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
+          PY
+          node --check /tmp/nexus-world-inline.js
+          node --check docs/city/mandelbrot-world.js
+      - name: Run location disclosure policy tests
+        run: node --test services/world/location-policy.test.mjs
+      - name: Validate world documentation and data boundaries
+        run: |
+          grep -q 'Open Database License' docs/city/world/README.md
+          grep -q 'private household' docs/city/world/README.md
+          grep -q 'Location projection module' docs/city/world/INTEGRATION-TERRASPHERE-GEMINISLAND.md
+          grep -q 'NOT yet implemented' docs/city/world/README.md || grep -q 'Not yet implemented' docs/city/world/README.md
+          echo 'NEXUS World source contracts validated.'

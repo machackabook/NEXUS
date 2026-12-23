@@ -1,0 +1,151 @@
+{
+  "schema": "gaia.nexus.city-federation.v1",
+  "integration_core": {
+    "repository": "machackabook/NEXUS",
+    "branch": "phase-x/city-forge-infinite-canvas-20261204",
+    "state": "PROPOSED",
+    "commit": "0f413ee116e3f895bc131d1c4a06177768aff749"
+  },
+  "components": [
+    {
+      "id": "golden-atlas-forge",
+      "repository": "Azazeleous/The-Golden-Atlas-Forge",
+      "role": "citizen-blueprint-governance-and-provenance",
+      "authority": "canonical-engine-source",
+      "access": "read_only_until_review",
+      "blueprint_registry": {
+        "path": "GOLDEN_ATLAS_FORGE/blueprints/city-citizens.v1.json",
+        "branch": "phase-x/citizen-forge-20261204",
+        "commit": "c7e55c71dc71af234360b1def0a3b8b3b347b8ea",
+        "blob_sha": "36fc132417457c8063f1ab11c75a4b4a6d9d8e38",
+        "state": "PROPOSED"
+      },
+      "citizen_materializer": {
+        "path": "GOLDEN_ATLAS_FORGE/src/citizen_forge.py",
+        "commit": "c7e55c71dc71af234360b1def0a3b8b3b347b8ea",
+        "blob_sha": "250ab22f193ccbed18befb3336cd8d9e2bcb2a72",
+        "state": "PROPOSED"
+      },
+      "proposal": {
+        "pull_request": "https://github.com/Azazeleous/The-Golden-Atlas-Forge/pull/5",
+        "commit": "c7e55c71dc71af234360b1def0a3b8b3b347b8ea",
+        "ci": "PASS",
+        "ci_run": "https://github.com/Azazeleous/The-Golden-Atlas-Forge/actions/runs/47426034188"
+      }
+    },
+    {
+      "id": "cryptic",
+      "repository": "Azazeleous/CRYPTIC",
+      "role": "identity-fabric-cryptographic-receipts-device-trust",
+      "access": "contract_adapter_only",
+      "proposal": {
+        "pull_request": "https://github.com/Azazeleous/CRYPTIC/pull/62",
+        "commit": "e7124b7338d8dc3acbb9969b53c1ead49efa09a5",
+        "state": "PROPOSED"
+      }
+    },
+    {
+      "id": "gaia-factory",
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "role": "agent-lifecycle-and-factory-scheduling",
+      "access": "contract_adapter_only"
+    },
+    {
+      "id": "nexus-core",
+      "repository": "machackabook/Nexus_Core",
+      "role": "Gemini-Drive-device-gateway",
+      "access": "allowlisted-provider-adapter",
+      "proposal": {
+        "pull_request": "https://github.com/machackabook/Nexus_Core/pull/10",
+        "commit": "c0ec9bbafa4de7c5749cc8fbcbb7f47e38a9d127",
+        "state": "CONTRACT_ONLY"
+      }
+    },
+    {
+      "id": "sentinel-ledger",
+      "repository": "machackabook/NEXUS-SENTINEL-LEDGER",
+      "role": "append-only-redacted-evidence-receipts",
+      "access": "write_only_via_signed_service"
+    },
+    {
+      "id": "planetarium",
+      "project": "GAIA/NEXUS Planetarium and Infinity Canvas",
+      "role": "spatial-world-and-timeline-rendering",
+      "access": "local_visualization"
+    }
+  ],
+  "host_page_candidates": [
+    {
+      "repository": "machackabook/NEXUS",
+      "path": "index.html + docs/city/index.html",
+      "pull_request": "https://github.com/machackabook/NEXUS/pull/13",
+      "state": "DRAFT_REVIEW"
+    },
+    {
+      "repository": "machackabook/Welcome-Sentience",
+      "path": "index.html + city/index.html",
+      "pull_request": "https://github.com/machackabook/Welcome-Sentience/pull/4",
+      "state": "DRAFT_REVIEW_PAGES_DEPLOY_PENDING",
+      "commit": "dbc6508b0f4342edefb687696512293a2e5bb9e7"
+    },
+    {
+      "repository": "machackabook/Gaia-The-Nexus-Generation",
+      "path": "docs/axs/index.html",
+      "pull_request": "https://github.com/machackabook/Gaia-The-Nexus-Generation/pull/15",
+      "state": "DRAFT_REVIEW_DEPENDS_ON_WELCOME_PAGES"
+    }
+  ],
+  "rules": {
+    "preserve_source_history": true,
+    "no_force_push": true,
+    "no_secret_material_in_public_assets": true,
+    "no_automatic_cross_repository_writes": true,
+    "unknown_evidence_never_promoted_to_verified": true
+  },
+  "federation_state": "PROPOSED_MULTI_REPOSITORY",
+  "production_runtime": "NOT_VERIFIED",
+  "promotion_policy": "Merge only after PR review, passing CI, verified Pages route, and ADAM approval.",
+  "verification": {
+    "local_static_validation": {
+      "city_inline_javascript": "PASS",
+      "bridge_javascript": "PASS",
+      "citizen_registry": "PASS_8_BLUEPRINTS",
+      "enclave_provisioner_bash_syntax": "PASS"
+    },
+    "connected_ci": {
+      "golden_atlas_forge": {
+        "state": "PASS",
+        "run": "https://github.com/Azazeleous/The-Golden-Atlas-Forge/actions/runs/47426034188"
+      },
+      "cryptic": {
+        "state": "PASS",
+        "run": "https://github.com/Azazeleous/CRYPTIC/actions/runs/47426780258"
+      },
+      "nexus_core": {
+        "state": "STARTUP_FAILURE_NO_RUNNER_STEPS",
+        "run": "https://github.com/machackabook/Nexus_Core/actions/runs/47426891189"
+      },
+      "gaia_generation": {
+        "state": "STARTUP_FAILURE_NO_RUNNER_STEPS",
+        "run": "https://github.com/machackabook/Gaia-The-Nexus-Generation/actions/runs/47426508065"
+      },
+      "nexus": {
+        "state": "STARTUP_FAILURE_NO_JOBS",
+        "run": "https://github.com/machackabook/NEXUS/actions/runs/47426229975"
+      },
+      "welcome_sentience": {
+        "state": "PAGES_DEPLOYMENT_PENDING_PR_MERGE",
+        "prior_main_run": "https://github.com/machackabook/Welcome-Sentience/actions/runs/45892328216"
+      }
+    }
+  },
+  "public_artifact": {
+    "repository": "machackabook/Welcome-Sentience",
+    "branch": "city-forge-public-20261204",
+    "commit": "dbc6508b0f4342edefb687696512293a2e5bb9e7",
+    "pull_request": "https://github.com/machackabook/Welcome-Sentience/pull/4",
+    "source_commit": "0f413ee116e3f895bc131d1c4a06177768aff749",
+    "route": "/city/",
+    "state": "PENDING_REVIEW_AND_PAGES_DEPLOYMENT"
+  }
+}
