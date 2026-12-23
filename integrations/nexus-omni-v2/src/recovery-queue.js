@@ -1,16 +1,20 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync, writeFileSync, renameSync, mkdirSync, openSync, fsyncSync, closeSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync, mkdirSync, openSync, fsyncSync, closeSync, unlinkSync } from "node:fs";
 import { dirname } from "node:path";
 
 /** Atomic local JSON snapshot store. Use a transactional DB adapter for multi-process writers. */
 export class JsonFileRecoveryStore {
-  constructor(path) { this.path = path; }
+  constructor(path) {
+    if (typeof path !== "string" || !path.trim()) throw new TypeError("store_path_required");
+    this.path = path;
+  }
   load() {
     try { return JSON.parse(readFileSync(this.path, "utf8")); }
     catch (error) { if (error.code === "ENOENT") return null; throw error; }
   }
   save(snapshot) {
-    mkdirSync(dirname(this.path), { recursive: true, mode: 0o700 });
+    const dir = dirname(this.path);
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
     const tmp = this.path + "." + process.pid + "." + randomUUID() + ".tmp";
     let fd;
     try {
@@ -19,10 +23,11 @@ export class JsonFileRecoveryStore {
       fsyncSync(fd);
       closeSync(fd); fd = undefined;
       renameSync(tmp, this.path);
-      const dirFd = openSync(dirname(this.path), "r");
+      const dirFd = openSync(dir, "r");
       try { fsyncSync(dirFd); } finally { closeSync(dirFd); }
     } catch (error) {
       if (fd !== undefined) closeSync(fd);
+      try { unlinkSync(tmp); } catch (cleanupError) { if (cleanupError.code !== "ENOENT") error.cleanupError = cleanupError.message; }
       throw error;
     }
   }
@@ -34,6 +39,10 @@ export class OwnerRecoveryQueue {
     if (typeof deliver !== "function") throw new TypeError("deliver_callback_required");
     if (store && (typeof store.load !== "function" || typeof store.save !== "function"))
       throw new TypeError("store_must_implement_sync_load_save");
+    for (const [name, value] of Object.entries({ maxAttempts, maxPending, maxTerminal, dedupeTtlMs })) {
+      if (!Number.isSafeInteger(value) || value < 1) throw new RangeError("invalid_" + name);
+    }
+    if (!Number.isFinite(retryBaseMs) || retryBaseMs < 1) throw new RangeError("invalid_retryBaseMs");
     this.deliver = deliver; this.store = store; this.maxAttempts = maxAttempts;
     this.retryBaseMs = retryBaseMs; this.maxPending = maxPending;
     this.maxTerminal = maxTerminal; this.dedupeTtlMs = dedupeTtlMs;
@@ -41,11 +50,24 @@ export class OwnerRecoveryQueue {
     this.inFlight = new Set();
     const saved = store?.load();
     if (saved) {
-      this.pending = new Map(saved.pending || []);
-      this.deadLetters = saved.deadLetters || [];
-      this.seen = new Map(saved.seen || []);
+      if (saved.version !== 1 || !Array.isArray(saved.pending) ||
+          !Array.isArray(saved.deadLetters) || !Array.isArray(saved.seen))
+        throw new TypeError("invalid_recovery_snapshot");
+      this.pending = new Map(saved.pending);
+      this.deadLetters = saved.deadLetters;
+      this.seen = new Map(saved.seen);
+      // A process can die after delivery but before persisting the ACK. Replay with the
+      // same event_id; receivers must make that operation idempotent.
+      for (const item of this.pending.values()) {
+        if (item.state === "in_flight") {
+          item.state = "retry_wait";
+          item.next_retry_at = new Date().toISOString();
+          item.last_error = "process_interrupted_during_delivery";
+        }
+      }
     }
     this.#prune();
+    if (saved) this.#persist();
   }
   #snapshot() {
     return { version: 1, pending: [...this.pending], deadLetters: this.deadLetters, seen: [...this.seen] };
@@ -64,6 +86,8 @@ export class OwnerRecoveryQueue {
   }
   enqueue({ eventId = randomUUID(), sourceNode, ownerNode, payload, expiresAt }) {
     this.#prune();
+    if (typeof eventId !== "string" || !/^[a-zA-Z0-9._:-]{8,128}$/.test(eventId))
+      throw new TypeError("invalid_event_id");
     if (this.seen.has(eventId) || this.pending.has(eventId))
       return { accepted: false, duplicate: true, event_id: eventId };
     if (this.pending.size >= this.maxPending) throw new Error("recovery_queue_full");
@@ -89,6 +113,8 @@ export class OwnerRecoveryQueue {
     };
     if (Date.parse(item.expires_at) <= Date.now()) return dead("expired");
     if (item.attempts >= this.maxAttempts) return dead("attempt_limit");
+    if (item.next_retry_at && Date.parse(item.next_retry_at) > Date.now())
+      return { delivered: false, event_id: eventId, reason: "retry_not_due", next_retry_at: item.next_retry_at };
     this.inFlight.add(eventId); item.state = "in_flight"; item.attempts++; this.#persist();
     try {
       const ack = await this.deliver({ event_id: item.event_id, destination_node: item.owner_node,
