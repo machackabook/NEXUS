@@ -1,0 +1,26 @@
+# SPINE deployment target — disabled by default until the server exists and is reviewed.
+services:
+  spine:
+    profiles: ["spine-opt-in"]
+    build:
+      context: ..
+      dockerfile: services/spine/Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    ports:
+      - "127.0.0.1:8785:8785"
+    environment:
+      SPINE_BIND_HOST: "0.0.0.0"
+      SPINE_PORT: "8785"
+      SPINE_REMOTE_EXECUTION: "false"
+      SPINE_MAX_EVENT_BYTES: "1048576"
+      SPINE_QUEUE_MAX_ITEMS: "1000"
+      SPINE_AUTH_MODE: "required"
+      SPINE_LOG_REDACTION: "strict"
+    # Inject credentials through a runtime secret manager; never commit secrets.
